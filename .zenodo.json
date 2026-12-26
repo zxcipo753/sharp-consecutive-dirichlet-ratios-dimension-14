@@ -1,0 +1,34 @@
+{
+  "title": "Sharp consecutive Dirichlet eigenvalue ratios through dimension fourteen",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "publication_date": "2026-12-26",
+  "version": "1.0.0",
+  "access_right": "open",
+  "license": "mit",
+  "creators": [
+    {
+      "name": "Wu, Peiwei",
+      "orcid": "0009-0008-3096-1669"
+    },
+    {
+      "name": "Peng, Qian",
+      "orcid": "0009-0009-2486-2485"
+    }
+  ],
+  "description": "<p>For every nonempty bounded open set in dimension 2 through 14, the ratio of any two consecutive Dirichlet eigenvalues, counted with multiplicity, is at most the ratio of the second and first eigenvalues of a ball. The constant is sharp at every index. We characterize equality in terms of the Dirichlet spaces of the components. On connected sets the bound is strict after the first index, and smooth connected domains approach it at every index.</p><p>Separate estimates on the low spectral subspace give a radial energy coefficient that vanishes quadratically on both sides of the comparison sphere. A signed coupling of derivatives reduces the angular comparison to four scalar inequalities certified by interval arithmetic.</p><p>The bound extends to bounded nonnegative potentials. For Cartesian products we obtain the sharp constant for fixed factor dimensions from 1 through 14, with no bound on total dimension. From dimension 17 onward, high angular degrees and degree one impose incompatible trace conditions on the same two-weight comparison for general annular test fields. The unrestricted consecutive-ratio problem in dimensions 15 and above remains open here.</p>",
+  "keywords": [
+    "Dirichlet Laplacian",
+    "consecutive eigenvalues",
+    "Payne-Pólya-Weinberger inequality",
+    "spectral geometry",
+    "interval arithmetic"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/zxcipo753/sharp-consecutive-dirichlet-ratios-dimension-14",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    }
+  ]
+}

@@ -1,0 +1,1426 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=29mm,top=27mm,bottom=28mm,footskip=13mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{21,67,101}
+\usepackage[unicode,colorlinks=true,allcolors=ink,bookmarksnumbered=true]{hyperref}
+\hypersetup{pdftitle={Sharp consecutive Dirichlet eigenvalue ratios through dimension fourteen},
+ pdfauthor={Peiwei Wu and Qian Peng},
+ pdfsubject={Spectral inequalities for bounded open sets},
+ pdfkeywords={Dirichlet Laplacian, consecutive eigenvalues, Payne-Polya-Weinberger inequality}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Sph}{\mathbb S}
+\newcommand{\Hil}{H^1_0}
+\newcommand{\Lform}{\mathcal L}
+\newcommand{\Dform}{\mathcal D}
+\newcommand{\Mcal}{\mathcal M}
+\newcommand{\Eul}{\mathcal E}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\exr}{\operatorname{exprel}}
+\newcommand{\dd}{\,d}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\mbox{\texttt{doi:#1}}}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\numberwithin{equation}{section}
+\raggedbottom
+\setlength{\emergencystretch}{1.6em}
+\clubpenalty=8000
+\widowpenalty=8000
+\displaywidowpenalty=8000
+\title{\bfseries\LARGE Sharp consecutive Dirichlet eigenvalue ratios\\
+through dimension fourteen}
+\author{Peiwei Wu \and Qian Peng\thanks{Corresponding author.
+\href{mailto:zxcipo753@gmail.com}{zxcipo753@gmail.com}.}}
+\date{December 26, 2026}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+In dimensions two through fourteen, no two consecutive Dirichlet eigenvalues
+of a bounded open set have a larger ratio than the first two eigenvalues of a
+ball. We prove this with multiplicities, characterize equality, and show that
+smooth connected domains approach the same bound at each index. The proof
+uses two estimates on the low spectral subspace to make a radial energy
+coefficient vanish quadratically on both sides of a sphere. A signed coupling
+of derivatives then reduces all angular degrees to four scalar inequalities,
+which we certify by interval arithmetic. The bound persists for bounded
+nonnegative potentials. We also obtain the sharp constant for products of
+factors of dimension at most fourteen, with unrestricted total dimension.
+From dimension seventeen on, incompatible trace bounds obstruct the same
+two-weight comparison on the enlarged class of test fields.
+\end{abstract}
+
+\section{The consecutive ratio}\label{sec:intro}
+
+Take \(m\) disjoint congruent balls. Their common ground level occurs \(m\)
+times, and the next eigenvalue is the second eigenvalue of one ball. Thus a
+bound at \emph{any} prescribed index must allow the first ratio of the ball.
+For \(2\le d\le14\) this example is extremal.
+
+For a nonempty bounded open set \(\Omega\subset\R^d\), list the Dirichlet
+eigenvalues of \(-\Delta\) as
+\(0<\lambda_1(\Omega)\le\lambda_2(\Omega)\le\cdots\), with multiplicities.
+We use the closure of \(C_c^\infty(\Omega)\) in \(H^1\), identifying
+\(\Hil(\Omega)\) with its zero extension in \(H^1(\R^d)\). The Poincar\'e
+inequality and compactness follow by extension to a containing box.
+Write \(j_{\mu,1}\) for the first positive zero of \(J_\mu\), the Bessel
+function of the first kind.
+
+\begin{theorem}\label{thm:main}
+For every \(2\le d\le14\), every nonempty bounded open
+\(\Omega\subset\R^d\) and every integer \(m\ge1\),
+\begin{equation}\label{eq:main}
+ \frac{\lambda_{m+1}(\Omega)}{\lambda_m(\Omega)}
+ \le C_d,\qquad C_d=\frac{j_{d/2,1}^2}{j_{d/2-1,1}^2}.
+\end{equation}
+For each \(d,m\) the supremum over smooth connected domains is \(C_d\).
+On connected open sets the inequality is strict for \(m\ge2\).
+
+Equality holds precisely when \(m\) components have the zero-extended
+Dirichlet spaces of congruent balls with first eigenvalue
+\(\lambda_m(\Omega)\), and every other component has first eigenvalue at
+least \(C_d\lambda_m(\Omega)\).
+\end{theorem}
+
+The form-space convention matters even for a single ball. Removing an
+interior point leaves its Dirichlet space unchanged in every dimension
+considered here. Corollaries~\ref{cor:pot} and~\ref{cor:prod} concern
+nonnegative potentials and Cartesian products. For arbitrary open sets our
+argument leaves \(d\ge15\) open. Proposition~\ref{prop:obstruction} explains
+a limitation of the comparison for \(d\ge17\).
+
+\subsection{Earlier bounds and the range of the theorem}
+
+The question goes back to Payne, P\'olya and Weinberger~\cite{PPW}.
+For the all-index formulation see Huang, Song, Zhou and Zou
+\cite[Conjecture~1.1]{HSZZ}. One can fix either the index or the dimension.
+At fixed index, Ashbaugh and Benguria proved the first-ratio theorem
+\cite{AB1} and the stronger estimate
+\(\lambda_4\le C_d\lambda_2\) on domains
+\cite[Corollary~2.4]{AB2}. The latter covers both \(m=2\) and \(m=3\).
+Indeed, for a disconnected set either one component supplies the first
+two levels or two components start by \(\lambda_2\). In the latter case
+each supplies two levels by \(C_d\lambda_2\). For \(m=4\) see Song and
+Zhang \cite[Theorems~1.2 and 1.3]{SZ} and Shi
+\cite[Theorem~1.2 and the extension to open sets]{Shi}.
+
+At fixed dimension, Huang, Song, Zhou and Zou
+\cite[Theorem~1.2]{HSZZ} proved the planar result for every index.
+For dimension three see Badalov \cite[Theorem~1]{Bad} and Le
+\cite[Theorem~1.1]{Le}. The work in \cite{PC} treats dimensions four
+and five. Eriksson \cite[Theorem~1 and \S\S3--4]{Erik} treats four
+through six, with a quantitative remainder, and uses a spherical trace
+to choose a distinguished direction. Zixuan He
+\cite[Theorem~1]{He9} gives the all-index bound, equality classification
+and connected sharpness in dimensions three through nine. Thus the
+extension of the all-index range known to us is \(10\le d\le14\), with
+the new indices starting at \(m=5\).
+
+The closest comparison is with He's proof \cite{He9}. His Lemma~2 gives the
+Clifford compression, and his equations~(4)--(6) and \S3.2 give a
+transverse penalty and the angular pairs used below. He chooses a
+direction by a ground-state moment and changes the exterior multiplier
+in dimensions seven through nine. In dimension nine he keeps the two
+components coupled near the sphere for degrees at least twelve, using
+profiles depending on the degree \cite[\S8]{He9}. Ye's description of
+an alternative dimension-nine argument \cite{Ye} also specifies a
+variable low-space penalty and a constant exterior multiplier. We make
+no priority claim for these ingredients. Here we keep the ball multiplier
+constant outside, apply separate residual estimates along and across the
+chosen direction, and use one signed square completion for \emph{every}
+angular pair. We give the full argument for the entire stated range.
+
+\subsection{Why the derivative coupling matters}
+
+After normalization the trial field must be orthogonal to all \(m\) low
+modes. A matrix multiplier produces this orthogonality, but its angular
+derivative also produces a mixed term of order \(\sqrt L\), where \(L\)
+is the spherical eigenvalue. The axial derivative coefficient vanishes
+on the comparison sphere. Estimating the mixed term there by two
+separate potential terms loses information from the derivatives.
+
+A one-dimensional identity illustrates the gain. For real
+\(u,v\in C_c^\infty(\R)\), integration by parts gives
+\[
+\begin{aligned}
+ &\int_\R \bigl[x^2(u'^2+u^2)+2u^2+v'^2+v^2-4uv\bigr]\dd x\\
+ &\hspace{3em}=\int_\R\bigl[(xu'-u+v)^2+(v'+xu)^2\bigr]\dd x .
+\end{aligned}
+\]
+In particular \(2x(uv)'\) supplies half of the mixed term.
+In Sections~\ref{sec:low}--\ref{sec:mix} we arrange the same quadratic
+vanishing on both sides of the sphere and transfer one derivative in the
+coupled form. The remaining angular parameter has a positive coefficient. Section~\ref{sec:cert} certifies the resulting scalar
+estimates, and Section~\ref{sec:rigid} returns to the original open set.
+
+\section{A common center for the low modes}\label{sec:center}
+
+For \(d\ge2\) set
+\[
+ \nu=\frac{d-2}{2},\quad \ell=d-1,\quad
+ A=j_{\nu,1}^2,\quad B=j_{\nu+1,1}^2,\quad D=B-A,\quad S=D-\ell .
+\]
+The first two levels of the unit ball are \(A,B\). Indeed separation
+of variables gives Bessel order \(\nu+j\) at spherical degree \(j\).
+The first energy increases strictly with \(j\) by the centrifugal term.
+The identity \((r^{-\nu}J_\nu(r))'=-r^{-\nu}J_{\nu+1}(r)\) and Rolle's
+theorem place the first degree-one zero before the second radial zero.
+
+Dilate \(\Omega\) by \(\sqrt{\lambda_m(\Omega)/A}\). It suffices to
+consider
+\begin{equation}\label{eq:gap}
+                  \lambda_m=A,\qquad \lambda_{m+1}\ge B.
+\end{equation}
+Let \(E\) be the span of the first \(m\) real orthonormal modes and \(P\)
+its orthogonal projection, acting componentwise. Write
+\[
+ q_a(V)=\int_{\R^d} (|\nabla V|^2-a|V|^2)\dd x
+\]
+and \(q_a(V,Z)\) for its real polarization. On zero-extended Dirichlet
+fields orthogonal to \(E\), \(q_B\) is nonnegative, and positive definite
+if the second inequality in \eqref{eq:gap} is strict.
+
+\subsection{The ball multiplier}
+Let \(\phi,\psi\) be positive multiples, respectively, of
+\(r^{-\nu}J_\nu(\sqrt A\,r)\) and \(r^{-\nu}J_{\nu+1}(\sqrt B\,r)\)
+on \(0<r<1\), with equal outward derivatives at one. Put
+\(g=\psi/\phi\) there, \(g(0)=0\), and \(g(r)=1\) for \(r\ge1\).
+Subtracting the radial equations gives
+\[
+ (r^{d-1}\phi^2 g_r)'=(\ell r^{-2}-D)r^{d-1}\phi^2 g .
+\]
+The flux vanishes at both ends by regularity at zero and the simple
+zeros at one. The right side starts positive and has integral zero, so
+\(S>0\) and it changes sign exactly once. The flux is therefore positive
+throughout \((0,1)\), and \(g\) increases strictly. If
+\(\phi\sim a(1-r)\), integration from one gives flux
+\(\sim Sa^2(1-r)^3/3\). Analyticity of the quotient at one yields
+\begin{equation}\label{eq:g}
+ g(r)=1-\tfrac16 S(1-r)^2+O((1-r)^3)\quad(r\uparrow1).
+\end{equation}
+Near zero \(g/r\) is analytic in \(r^2\). In particular the matrix
+multiplier below, set equal to zero at its center, is bounded and
+Lipschitz. Such multipliers preserve \(\Hil(\Omega)\) by approximation.
+
+\begin{lemma}[Clifford compression]\label{lem:center}
+There is a finite-dimensional real inner product space with orthogonal
+matrices \(\Gamma_i\) such that, for \(\Gamma(x)=\sum_i x_i\Gamma_i\),
+\begin{equation}\label{eq:cl}
+ \Gamma(x)^*\Gamma(y)+\Gamma(y)^*\Gamma(x)=2(x\cdot y)I .
+\end{equation}
+The same identity holds with the stars on the second factors.
+For some \(a\in\R^d\) and a nonzero field \(U\) with coordinates in \(E\),
+\begin{equation}\label{eq:W}
+ W(x)=g(|x-a|)\Gamma\bigl((x-a)/|x-a|\bigr)U(x),\qquad PW=0 .
+\end{equation}
+In particular \(W\ne0\).
+\end{lemma}
+
+\begin{proof}
+We prove He's compression lemma \cite[Lemma~2]{He9}
+by a trace integral as in \cite{Erik}.
+Work first over \(\C\). Put \(k=\lfloor(d-1)/2\rfloor\),
+\(n=2k+1\), \(N=2^k\), and take the matrices
+\[
+ X=\begin{pmatrix}0&1\\1&0\end{pmatrix},\quad
+ Y=\begin{pmatrix}0&-i\\i&0\end{pmatrix},\quad
+ Z=\begin{pmatrix}1&0\\0&-1\end{pmatrix}.
+\]
+For \(j=0,\ldots,k-1\), in order, take the pair
+\(iZ^{\otimes j}\otimes T\otimes I^{\otimes(k-j-1)}\) with \(T=X,Y\).
+End with \(iZ^{\otimes k}\). These \(n\) matrices are skew-Hermitian,
+square to \(-I\), anticommute in distinct positions and have ordered
+product \((-i)^k iI\), since \(XY=iZ\). For even \(d\) append the
+identity. This gives both identities, also for \(d=2\) with the empty
+tensor interpreted as \(1\).
+
+Compress the multiplier in \eqref{eq:W} on both sides to
+\(E_\C\otimes\C^N\), obtaining a continuous matrix \(M(a)\).
+For \(|a|=R\to\infty\) it differs from
+\(-I_m\otimes\Gamma(a/R)\) by \(o(1)\) in norm uniformly in direction,
+by boundedness of \(\Omega\). Suppose that \(M\) is everywhere invertible.
+If \(d\) is even, straight interpolation on a large sphere gives an
+invertible extension of the limiting model over the ball, by adding a
+collar. If \(d\) is odd, \(M\) is skew-Hermitian, so \(tI+M(a)\) is
+invertible for all \((t,a)\in\R^{d+1}\). On \(t^2+|a|^2=R^2\) interpolate
+linearly to \((tI-I_m\otimes\Gamma(a))/R\). The Hermitian part stays
+definite off the equator, and on it the uniform estimate applies.
+
+Up to an orthogonal change of coordinates, each boundary model consists
+of \(m\) copies of
+\[
+             G(x)=x_0 I+\sum_{i=1}^n x_i\Gamma_i,\qquad x\in\Sph^n .
+\]
+The form \(\tr((T^{-1}dT)^n)\) on the complex general linear group is
+closed. Indeed the Maurer--Cartan identity makes its derivative a multiple
+of the trace of an even wedge power, zero by graded cyclicity. For an
+oriented orthonormal tangent frame \(v_1,\ldots,v_n\) at \(x\), the
+matrices \(G(x)^*G(v_j)\) anticommute and square to \(-I\) by the two
+polarized identities. Thus the pullback on this frame is \(n!\) times
+the trace of their ordered product. The product has square \((-1)^{n(n+1)/2}I\), so the trace takes only finitely many
+values. Alternation makes it independent of the oriented frame, hence
+it is constant by connectedness. At the pole \((1,0,\ldots,0)\) the
+trace is \(N(-i)^k i\). The integral for the boundary model is therefore
+\(\pm m n!N(-i)^k i\,|\Sph^n|\ne0\).
+
+This contradicts Stokes' theorem. For a continuous extension, first
+approximate uniformly on the compact ball by smooth matrices, retaining
+invertibility and joining the boundary values to the model by short
+line segments. Thus some compression is singular. Now regard a nonzero
+complex kernel vector as a real field by taking real and imaginary
+parts. Orthogonality to the real modes is preserved, giving
+\eqref{eq:W}. Finally \(|W|=g|U|\) almost everywhere in centered
+coordinates, proving nonvanishing.
+\end{proof}
+
+Translate the center to zero and write \(r=|x|\), \(\omega=x/r\),
+\(s=\log r\), \(z=e^{2s}\). A dot denotes \(d/ds\). Choose a real unit
+vector \(e\) along the spherical mean of the trace of \(U\) at
+\(s_*=-1/4\), with any choice for a zero mean. The trace is that of
+the ambient \(H^1\) field on a fixed smooth sphere. We have
+\begin{equation}\label{eq:cut}
+ U=u e+v,\qquad v\perp e,\qquad
+ \int_{\Sph^{d-1}}v(e^{s_*}\omega)\dd\omega=0 .
+\end{equation}
+These constant component projections preserve \(E\). The choice of
+axis leaves the field and the orthogonality in \eqref{eq:W} intact.
+
+\section{Two residual estimates on the low subspace}\label{sec:low}
+
+Let \(H\) be the Dirichlet Laplacian on \(\Omega\). For a vector \(V\)
+of low modes set \(R_V=(H-A)V\). Since
+\((A-\lambda)^2\le A(A-\lambda)\) on \([0,A]\), we have
+\(\norm{R_V}^2\le-Aq_A(V)\), with \(L^2\) norms. For \(\beta>0\) and
+a bounded real Lipschitz multiplier \(f\), put
+\begin{equation}\label{eq:res}
+\begin{aligned}
+ \mathcal B_{\beta,f}(V)
+ &:=\beta q_A(V)+q_A(V,fV)-\frac{A}{4\beta}\norm{fV}^2\\
+ &\le -\left\|\sqrt{\frac{\beta}{A}}R_V-
+                   \frac12\sqrt{\frac A\beta}\,fV\right\|^2\le0 .
+\end{aligned}
+\end{equation}
+Indeed the weak equation on \(\Omega\) gives
+\(q_A(V,fV)=\ip{R_V}{fV}\), and completing the square proves the bound.
+The test \(fV\) can have high modes. We apply \(H\) only to the original
+low modes on their domain.
+
+We choose the weights to make the axial derivative cost vanish to order
+two at \(s=0\), while retaining a positive transverse derivative cost.
+Set \(\alpha=S/3\), \(y_0=M/S\) and \(s_+=\max(s,0)\). On the two
+sides of zero let
+\begin{equation}\label{eq:weights}
+\begin{aligned}
+ y(s)&=u_\pm+(y_0-u_\pm+m_\pm s+q_\pm s^2)e^{-s^2/w_\pm^2},&
+ \eta(s)&=\alpha\left(\frac{s_+}{1+b s_+}\right)^2,\\
+ p&=1-g^2+\eta,& t&=1-g^2+y .
+\end{aligned}
+\end{equation}
+Here and below \(g\) in radial formulas means \(g(e^s)\).
+Table~\ref{tab:weights} gives all constants, including \(c,a_0\) used
+in Section~\ref{sec:mix}. The subscripts \(-,+\) refer to \(s<0,s>0\),
+respectively, and \(y(0)=y_0\). The slopes of \(y\) can differ at zero.
+Both \(y\) and \(\eta\) are bounded Lipschitz functions of the original
+point, since Gaussian decay at \(-\infty\) absorbs the factor \(1/r\)
+from differentiating in \(r\). By \eqref{eq:g}, \(p>0\) off zero and
+\[
+                  p=\alpha s^2+O(|s|^3)
+                    \quad\text{on both sides of zero}.
+\]
+Positivity of \(t\) is part of the interval calculation below.
+
+\begin{table}[!htb]
+\centering\small
+\caption{Exact rational parameters. The columns headed by \(\ell u_\pm\)
+and \(\ell c_0\) give the scaled quantities, with \(\ell=d-1\).}
+\label{tab:weights}
+\renewcommand{\arraystretch}{1.02}
+\begin{tabular*}{.93\linewidth}{@{\extracolsep{\fill}}crrrrrrr@{}}
+\toprule
+ \(d\)&\(b\)&\(c\)&\(a_0\)&\(M\)&\(\ell u_-\)&\(\ell u_+\)&\(\ell c_0\)\\
+\midrule
+ 2&2&5.25&.7&4.2&.6&.8&.8\\
+ 3&2&5.6&.8&3.8&1.4&1.4&1.4\\
+ 4--5&2.5&6.7&1.2&3.8&1.4&1.4&1.4\\
+ 6--8&3&7.9&1.2&3.2&1.4&1.4&1.4\\
+ 9--10&3.5&9.1&1.2&3.2&1.4&1.4&1.4\\
+ 11--13&4&10.4&1.2&3.06&2.25&.65&2.4\\
+ 14&4.05&10.6&.8&3.015&2.84&.35&2.83\\
+\bottomrule
+\end{tabular*}\par\smallskip
+\begin{tabular*}{.93\linewidth}{@{\extracolsep{\fill}}crrrrrr@{}}
+\toprule
+ \(d\)&\(w_-\)&\(w_+\)&\(m_-\)&\(m_+\)&\(q_-\)&\(q_+\)\\
+\midrule
+ 2&.26&.25&0&0&0&0\\
+ 3&.24&.24&0&0&0&0\\
+ 4--5&.15&.15&0&0&0&0\\
+ 6--10&.12&.12&0&0&0&0\\
+ 11--13&.1&.14&\(-.4\)&\(-.4\)&0&0\\
+ 14&.062&.138&\(-.68\)&\(-.56\)&1&1.3\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+For \emph{any} compactly supported \(H^1(\R^d)\) field with the
+decomposition \eqref{eq:cut}, take \(W=g\Gamma(\omega)U\) and define
+\begin{equation}\label{eq:ambient}
+ \Lform(U)=\mathcal B_{1,\eta}(u)
+          +\mathcal B_{1+c_0,y-c_0}(v)-q_B(W).
+\end{equation}
+Here \(\mathcal B\) means the first line of \eqref{eq:res}, evaluated
+by ambient integrals on \(\R^d\). This definition uses no spectral
+operator. We will prove \(\Lform(U)\ge0\) under just the spherical
+condition in \eqref{eq:cut}. For the field of Lemma~\ref{lem:center},
+the two inequalities in \eqref{eq:res} then give \(q_B(W)\le0\).
+This separation allows arbitrary harmonic projections in the proof of
+the ambient inequality.
+
+\section{The angular blocks}\label{sec:ang}
+
+Consider the operator
+\[
+ K=\sum_{i<j}\Gamma_i^*\Gamma_j(x_i\partial_j-x_j\partial_i).
+\]
+The rotation generators preserve each spherical harmonic level.
+They and their commuting matrix coefficients are skew-adjoint, so \(K\)
+is self-adjoint on each level. With \(\Eul=x\cdot\nabla\) we have
+\(D_\Gamma=\Gamma(x)^*\Gamma(\partial)=\Eul+K\). Squaring gives
+\[
+ D_\Gamma^2=dD_\Gamma+2D_\Gamma(\Eul-1)-r^2\Delta .
+\]
+Indeed the derivative of the linear factor contributes \(dD_\Gamma\).
+For the remaining terms use
+\(\Gamma_i\Gamma(x)^*=2x_i I-\Gamma(x)\Gamma_i^*\)
+and \(\sum_{i,k}\Gamma_i^*\Gamma_k\partial_i\partial_k=I\Delta\).
+Since \(r^2\Delta=\Eul^2+2\nu\Eul+\Delta_{\Sph}\), it follows that
+\begin{equation}\label{eq:K}
+ K^2-2\nu K=-\Delta_{\Sph},\qquad
+ |\nabla(\Gamma(\omega)U)|^2
+ =|\nabla U|^2+\frac{\ell |U|^2-2\ip{U}{KU}}{r^2}.
+\end{equation}
+For the second identity,
+\(\sum_i\Gamma(\omega)^*\partial_i\Gamma(\omega)\,\partial_i=K/r^2\).
+The coefficients are skew-adjoint, giving the minus sign, and
+\(\sum_i|(\partial_i\Gamma(\omega))U|^2=\ell |U|^2/r^2\).
+
+Let \(Y\) range over a real orthonormal basis at degree \(j\ge1\), with
+\(L=j(j+2\nu)\). The real projection \(\Pi\) onto the \(e\)-axis
+satisfies \(\Pi K\Pi=0\), since the matrix coefficients are skew.
+Consequently \(\ip{K(Ye)}{K(Y'e)}=L\ip{Y}{Y'}\) in spherical \(L^2\).
+We obtain mutually orthogonal invariant planes with bases and matrices
+\[
+       Ye,\ \frac{K(Ye)}{\sqrt L},\qquad
+       K=\begin{pmatrix}0&\sqrt L\\ \sqrt L&2\nu\end{pmatrix}.
+\]
+Their orthogonal complement is transverse to \(e\) and invariant under
+\(K\). Its eigenvalues belong to \(\{-j,j+2\nu\}\) by \eqref{eq:K}.
+At degree zero \(K=0\). This accounts for the full harmonic
+multiplicities.
+
+\subsection{Logarithmic radial coordinates}
+
+First use smooth fields on annuli, compactly supported in the log
+coordinate, with finite harmonic expansions. Write \(\xi,\zeta\) for
+\(r^\nu\) times an axial and a transverse coefficient of \(U\),
+respectively. For either rescaled coefficient \(w\), set
+\[
+ (P_0,f,\beta)=(p,\eta,1)\ \text{or}\ (t,y-c_0,1+c_0),
+ \qquad T=Az-\nu^2,\quad S_r=Dz-\ell .
+\]
+The diagonal contribution to \(\Lform\), before the \(K\) term, is
+\begin{equation}\label{eq:diag}
+ \int_\R\left[
+ P_0\dot w^2+\dot P_0 w\dot w+
+ \left(P_0(L-T)+S_r g^2-\dot g^2-\frac{Az f^2}{4\beta}\right) w^2
+ \right]\dd s .
+\end{equation}
+Indeed the radial kinetic and mass densities before weighting are
+\((\dot w-\nu w)^2\) and \(zw^2\). Expanding the weak test and the
+kinetic term of \(gw\) gives
+\(P_0=\beta+f-g^2\) and the cross coefficient
+\(\dot f-2g\dot g=\dot P_0\). The terms linear in \(\nu\) integrate to
+zero as \(-\nu(P_0w^2)^{\displaystyle\cdot}\). Continuity of the
+weight suffices at the corner of \(y\). The mass terms give
+\(-AzP_0+Dzg^2\), apart from the residual cost. The remaining angular
+term is \(2g^2\ip{r^\nu U}{K(r^\nu U)}\) in \(ds\dd\omega\).
+
+Set \(X=\sqrt p\,\xi\) and \(V=\sqrt t\,\zeta\). Define
+\[
+\begin{aligned}
+ \mathcal V(P_0,f,\beta)
+   &=-T+\frac{S_rg^2-\dot g^2-Azf^2/(4\beta)}{P_0}
+        -\left(\frac{\dot P_0}{2P_0}\right)^2,\\
+ A_0&=\mathcal V(p,\eta,1),\qquad
+ R_0=\mathcal V(t,y-c_0,1+c_0),\qquad \rho=g^2/t .
+\end{aligned}
+\]
+Expanding \(|(\sqrt{P_0}w)^{\displaystyle\cdot}|^2\) in
+\eqref{eq:diag} gives potential \(L+\mathcal V\).
+No second derivative of a weight occurs. All formulas involving \(1/p\)
+are taken on the open half-lines.
+
+\paragraph{Radial and unpaired terms.}
+The radial axis contributes \(\int_\R(\dot X^2+A_0X^2)\dd s\).
+Each radial transverse term gives \(\int_\R(\dot V^2+R_0V^2)\dd s\)
+with \(V(s_*)=0\) by \eqref{eq:cut}. At positive degree each unpaired
+term has potential at least \(R_0+L-2j\rho\). Use the separate
+degree-one bound \(R_1\) and the common lower bound \(R_2\) for \(j\ge2\),
+\begin{equation}\label{eq:R}
+ R_1=R_0+\ell-2\rho,\qquad
+ R_2=R_0+4(\nu+1)-4\rho-(\rho-\nu-2)_+^2 .
+\end{equation}
+Indeed \(j^2+2(\nu-\rho)j\) on the real half-line \(j\ge2\)
+is minimized at \(\max(2,\rho-\nu)\).
+
+\paragraph{Paired terms.}
+Reverse the second basis vector in each plane. The mixed term before
+rescaling by \(\sqrt p,\sqrt t\) is \(-4\sqrt L\,g^2\xi\zeta\).
+With \(\Mcal=2g^2/\sqrt{pt}\), the resulting form is
+\begin{equation}\label{eq:pair}
+ \mathcal P_L=\int_\R\left[
+ \dot X^2+(A_0+L)X^2+\dot V^2+(R_0+4\nu\rho+L)V^2
+       -2\sqrt L\,\Mcal XV\right]\dd s .
+\end{equation}
+
+\section{One completion for all paired degrees}\label{sec:mix}
+
+Inside the sphere put \(X_0=\sqrt p\,J_\nu(\sqrt A\,e^s)\). Define
+\begin{equation}\label{eq:f}
+ f_*=\begin{cases}
+ -\dot X_0/X_0,&s<0,\\
+ -2/s-c,&s>0,
+ \end{cases}
+ \qquad \mathcal A=A_0+\dot f_*-f_*^2 .
+\end{equation}
+Then \(\mathcal A=0\) on \(s<0\). In fact, polarize
+\eqref{eq:diag} at degree zero against \(J_\nu(\sqrt A\,e^s)\),
+with the other argument supported strictly inside. There \(\eta=0\)
+and both the profile and its \(g\) multiple solve their respective
+ball equations at levels \(A,B\), in degrees zero and one. The
+polarization vanishes, or equivalently \(-\ddot X_0+A_0X_0=0\).
+On \(s>0\) we will verify
+\begin{equation}\label{eq:ext}
+                              \mathcal A>0 .
+\end{equation}
+Since \(X_0\) vanishes quadratically and \(X=O(|s|)\) for our tests,
+\(f_*=-2/s+O(1)\) on both sides and \(f_*X^2\to0\).
+Integration over the two half-lines gives
+\[
+ \int_\R(\dot X^2+A_0X^2)\dd s
+  =\int_\R(\dot X+f_*X)^2\dd s+\int_0^\infty\mathcal A X^2\dd s .
+\]
+
+The factor \(\Mcal\) has a pole of order one in \(|s|\). To cancel it
+against the pole of \(f_*\), we must change the sign of the mixing
+coefficient at zero. Put
+\begin{equation}\label{eq:J}
+ k_0=\sqrt{3/M},\qquad
+ J=\begin{cases}-k_0 e^{-a_0s^2},&s<0,\\ k_0,&s>0,\end{cases}
+ \qquad Q=1-J^2,\qquad C=\Mcal-\dot J+J f_* .
+\end{equation}
+Here \(J\) without a subscript is scalar, and \(\dot J\) is the
+classical derivative on each open half-line. We have
+\(Q\ge1-3/3.015=1/201\). Since \((\alpha y_0)^{-1/2}=k_0\),
+\(\Mcal=2k_0/|s|+O(1)\) and \(Jf_*=-2k_0/|s|+O(1)\).
+Thus \(C\) is bounded near zero even if its two limits differ.
+
+\begin{lemma}\label{lem:mix}
+Let \(B_p=R_0+4\nu\rho+\ell Q\) and
+\begin{equation}\label{eq:mixscalar}
+ \mathcal R_p(V)=\int_\R
+ \bigl[Q\dot V^2+2JC V\dot V+(B_p-C^2)V^2\bigr]\dd s .
+\end{equation}
+For each pair in \eqref{eq:pair},
+\begin{equation}\label{eq:completion}
+\begin{aligned}
+ \mathcal P_L={}&\int_\R
+ \left[(\dot X+f_*X+\sqrt L\,J V)^2+
+       (\sqrt L\,X+J\dot V-CV)^2\right]\dd s\\
+ &+\mathcal R_p(V)+(L-\ell)\int_\R Q V^2\dd s
+             +\int_0^\infty\mathcal A X^2\dd s .
+\end{aligned}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The mixed terms involving both variables in the two squares sum to
+\(2\sqrt L[J(XV)^{\displaystyle\cdot}+(Jf_*-C)XV]\). Integrate
+separately on each side. The only possible jump contribution is
+\(2\sqrt L[J(0-)-J(0+)]X(0)V(0)=0\), since \(X(0)=0\).
+The coefficient left after integration is
+\(2\sqrt L(-\dot J+Jf_*-C)=-2\sqrt L\,\Mcal\).
+The terms \(-2JC V\dot V\) and \(C^2V^2\) cancel against those in
+\(\mathcal R_p\). Collecting the diagonal terms gives
+\eqref{eq:completion}.
+\end{proof}
+
+As \(L\ge\ell\), it remains to prove \eqref{eq:ext}, \(t>0\), and
+the four scalar inequalities
+\begin{equation}\label{eq:four}
+ \mathcal R_i(V):=\int_\R(\dot V^2+R_i V^2)\dd s\ge0
+ \quad(i=0,1,2),\qquad \mathcal R_p(V)\ge0 .
+\end{equation}
+Only \(\mathcal R_0\) has the constraint \(V(-1/4)=0\).
+In particular the \(V\) in a pair is free at zero. No angular degree
+or spectral index remains to be truncated.
+
+\section{Certification of the scalar forms}\label{sec:cert}
+
+\begin{proposition}\label{prop:scalar}
+For the data in Table~\ref{tab:weights}, \(t>0\) on \(\R\),
+\eqref{eq:ext} holds, and all four forms in \eqref{eq:four} are
+nonnegative on compactly supported \(H^1(\R)\) profiles with the stated
+trace condition. Each is positive on nonzero admissible profiles.
+\end{proposition}
+
+We give the proof and the details of the finite calculation. The
+companion program \texttt{verify.py} uses real balls in Arb at 160-bit
+precision through \texttt{python-flint}. Comparisons deciding signs or
+accepting bounds use enclosures. The floating-point numbers printed by
+the program serve only to summarize the result.
+
+\subsection{Inward scalar estimates}\label{sec:barrier}
+
+For the density \(q\dot V^2+2e_0 V\dot V+F_0 V^2\), \(q>0\), seek \(h\)
+satisfying
+\begin{equation}\label{eq:ric}
+ \dot h\ge -F_0+\frac{(h+e_0)^2}{q}.
+\end{equation}
+On each interval of continuity this implies
+\[
+ q\dot V^2+2e_0 V\dot V+F_0 V^2
+ \ge q\left(\dot V+\frac{h+e_0}{q}V\right)^2
+       -(hV^2)^{\displaystyle\cdot}.
+\]
+At a jump the integrated gain is \((h_{\rm after}-h_{\rm before})V^2\),
+so upward jumps are allowed. Use
+\((q,e_0,F_0)=(1,0,R_i)\) or \((Q,JC,B_p-C^2)\).
+
+Construct \(h\) from each tail inward. From the right we use coordinate
+\(-s\), so the cross coefficient is \(-e_0\) and the barrier in the
+original coordinate is the negative of the inward one. If \(H_-,H_+\)
+are the two inward terminal values at zero, the boundary term in the
+sum of the estimates is
+\[
+                         -(H_-+H_+)V(0)^2 .
+\]
+For \(\mathcal R_1,\mathcal R_p,\mathcal R_2\) we verify
+\(H_-+H_+<0\). For \(\mathcal R_0\) continue from the right across
+zero to \(-1/4\), and stop the left construction there as well.
+Both terminal values need only be finite since \(V(-1/4)=0\).
+
+On the finite mesh the construction is piecewise affine. In a cell of
+length \(\delta\) in the chosen orientation let \(I_L,I_D,I_Q\) enclose
+\(-F_0\), the oriented cross coefficient and \(q\), respectively.
+Starting with \(h_0\), the routine \texttt{advance} either checks an
+admissible constant after an upward jump or finds a dyadic endpoint
+\(h_1\) and checks
+\begin{equation}\label{eq:cell}
+ \frac{h_1-h_0}{\delta}
+ \ \ge\ \operatorname{upper}\left(I_L+
+       \frac{(h_i+I_D)^2}{I_Q}\right),\qquad i=0,1 .
+\end{equation}
+Here \(\operatorname{upper}\) is the upper endpoint of the interval
+evaluation. For each triple of coefficient values in these same
+enclosures the right side of \eqref{eq:ric} is convex in the height,
+so \eqref{eq:cell} suffices throughout the cell, even for negative
+slope. The iteration proposing the endpoint has no bearing on this
+test. A zero barrier may also be retained whenever \(F_0-e_0^2/q>0\).
+
+Let \(n_d=4096\) for \(d\le12\), \(n_{13}=16384\), \(n_{14}=65536\).
+The mesh has \(n_d\) cells per unit for \(|s|\le1/2\),
+\(\min(n_d,8192)\) for \(1/2\le |s|\le1\), and \(2048\) for
+\(1\le|s|\le4\). The extra traversal of \([-1/4,0]\) is for the radial
+test alone. Outside \([-4,4]\) we use analytic barriers as described
+below.
+
+\subsection{Bessel profiles and their error bounds}\label{sec:bessel}
+
+Put \(x=1-z\) on the interior and, for \(\mu=\nu,\nu+1\), remove the
+leading radial power of the Bessel function. For a trial squared
+frequency \(\lambda\), write
+\[
+ Z_\mu(x;\lambda)=\sum_{n\ge0}
+       \frac{(-\lambda/4)^n(1-x)^n}{n!(\mu+1)_n},
+\]
+where \((a)_n\) denotes the rising factorial. For \(2\mu=0,\ldots,14\)
+in order, the starting brackets for zeros of \(Z_\mu(0;\lambda)\)
+are \([a,a+1]\), with
+\[
+ a=5,9,14,20,26,33,40,48,57,66,76,87,98,110,122 .
+\]
+The program checks strict opposite signs, bisects 80 times with strict
+signs and verifies \(\lambda<140\) and \(Z_\mu'(0;\lambda)>2^{-18}\)
+throughout the final bracket. Primes in this subsection denote
+\(x\)-derivatives. At an enclosed zero, suppress \(\lambda\) and set
+\(Z_\mu(x)=Z_\mu'(0)x F_\mu(x)\). The equation
+\[
+ (1-x)Z_\mu''-(\mu+1)Z_\mu'+(\lambda/4)Z_\mu=0
+\]
+gives \(F_\mu=\sum_{j\ge0}a_jx^j\), with
+\begin{equation}\label{eq:series}
+ a_0=1,\quad a_1=\frac{1+\mu}{2},\qquad
+ a_n=\frac{n(n+\mu)a_{n-1}-(\lambda/4)a_{n-2}}{n(n+1)}
+                 \quad(n\ge2).
+\end{equation}
+The \(a_j\) in this recurrence are local to the series.
+
+
+For the error bounds put \(b_n=(n+1)35^n/(n!)^2\).
+The errors after degree 80 in the sign and derivative evaluations at
+\(x=0\) are bounded by \(\sum_{n\ge81}b_n<2^{-95}\), since
+\((\mu+1)_n\ge n!\). Expanding \((1-x)^n\) and writing \(n=m+i\)
+bounds the absolute coefficient of \(x^m\) in \(Z_\mu\) by
+\[
+ \sum_{i\ge0}\frac{35^{m+i}}{(m+i)!\,m!\,i!}
+ \le e^{35}\frac{35^m}{(m!)^2}.
+\]
+It follows that
+\[
+ \sum_{j\ge64}(j+1)|a_j|\le
+ T_c:=2^{18}e^{35}\sum_{m\ge65} b_m<2^{-185}.
+\]
+Both bounds use a geometric series, since
+\(b_{n+1}/b_n\le70/(n+1)^2\).
+The truncated series through \(j=63\) satisfies the two interval tests
+\[
+ 1+\sum_{j=1}^{63}\min(a_j,0)>0.99,\qquad
+ \sum_{j=0}^{63}(j+1)|a_j|<2^{20}.
+\]
+The first proves \(F_\mu>0\) on \([0,1]\) after allowing for the tail.
+A smaller positive Bessel zero would give a zero at \(0<x<1\).
+Thus the enclosed zero is the first, proving the identification of
+\(A,B\).
+
+Write \(F=F_\nu\), \(H=F_{\nu+1}\). The equal derivatives at the sphere
+give \(g=rH/F\). Define
+\[
+       U_b=\frac{F^2-(1-x)H^2}{x^2}.
+\]
+In the numerator the constant and linear coefficients vanish exactly,
+\[
+ [x^0]\bigl(F^2-(1-x)H^2\bigr)=1-1=0,\qquad
+ [x^1]\bigl(F^2-(1-x)H^2\bigr)=(\nu+1)-(\nu+2)+1=0 .
+\]
+Moreover \eqref{eq:g} and \(x\sim2(1-r)\) give
+\begin{equation}\label{eq:U0}
+                 U_b(0)=\lim_{r\uparrow1}\frac{F^2(1-g^2)}{x^2}
+                      =\frac{S}{12}=:U_0 .
+\end{equation}
+These identities justify removing the first two coefficients and
+forming subsequent divided differences by shifts. The program's
+interval overlap test for \eqref{eq:U0} is only a consistency check.
+
+The weighted coefficient norm with weights \(j+1\) is submultiplicative
+by \(i+j+1\le(i+1)(j+1)\). It bounds both the function and its first
+derivative on \([0,1]\), and decreases under coefficient shifts.
+Since \(1-x\) has norm three, the error in the two products together
+is at most \(4T_c(2\cdot2^{20}+T_c)<2^{-95}\). Thus an absolute
+allowance \(2^{-95}\) in addition to interval rounding covers every
+evaluation of \(F,H,U_b\), their first derivatives and the shifted
+lists. The routine \texttt{series\_budget} checks these estimates.
+
+\subsection{Evaluation across the sphere}
+
+The interior identities used on the mesh are
+\begin{equation}\label{eq:in}
+\begin{aligned}
+ p&=x^2U_b/F^2,\qquad
+ &G:=\dot g/r&=H/F-2z(H'F-F'H)/F^2,\\
+ X_0&=\mathrm{const}\cdot r^\nu x^2\sqrt{U_b},&
+ f_*&=4z/x-\nu+zU_b'/U_b .
+\end{aligned}
+\end{equation}
+Thus \(\dot g^2=zG^2\) and \((g^2)^{\displaystyle\cdot}=2z(H/F)G\).
+The enclosures verify \(F,H,U_b,t>0\) on the interior and \(t>0\)
+on the exterior, including the respective endpoint limits.
+
+To exhibit the cancellation in \(C\) without subtracting two unbounded
+quantities, set
+\[
+ \exr(v)=\int_0^1 e^{\theta v}\dd\theta,\qquad
+ E_0=e^{-a_0s^2},\qquad N=\frac{F^2U_b t}{U_0y_0}.
+\]
+The increasing function \(\exr\) equals \((e^v-1)/v\) off zero.
+On either side, putting \(\kappa=w_\pm^{-2}\), we use
+\begin{equation}\label{eq:ydiff}
+ y_s:=\frac{y-y_0}{s}=(m_\pm+q_\pm s)e^{-\kappa s^2}
+              -(y_0-u_\pm)\kappa s\,\exr(-\kappa s^2).
+\end{equation}
+On the left \(N(0)=1\), and \((U_0y_0)^{-1/2}=2k_0\).
+Equations \eqref{eq:J} and \eqref{eq:in} give
+\[
+ C=4zk_0\left(\frac{H^2/\sqrt N-1}{x}+
+                  \frac{1-E_0}{x}\right)
+          +J(-\nu+zU_b'/U_b)-\dot J .
+\]
+For clarity, the divided differences in this expression are evaluated as
+\[
+\begin{aligned}
+ \frac{N-1}{x}
+ &=\frac{1}{U_0y_0}\left[
+ xU_b^2-\frac{F^2U_b\,y_s}{2\exr(2s)}
+  +y_0\left(\frac{F-1}{x}(F+1)U_b+\frac{U_b-U_0}{x}\right)\right],\\
+ \frac{H^2/\sqrt N-1}{x}
+ &=\frac{1}{\sqrt N}\left[
+       \frac{H-1}{x}(H+1)-\frac{(N-1)/x}{\sqrt N+1}\right],\\
+ \frac{1-E_0}{x}&=-\frac{a_0s\,\exr(-a_0s^2)}{2\exr(2s)} .
+\end{aligned}
+\]
+The first formula uses \(F^2U_bt=x^2U_b^2+F^2U_b y\) and
+\(s/x=-1/(2\exr(2s))\). The three remaining polynomial differences
+use the shifts justified above. On the right \(t=y\), and with
+\(v_b=\sqrt{t/y_0}\) one obtains
+\[
+            C=k_0\left(2\frac{b-y_s/(y_0(v_b+1))}{v_b}-c\right).
+\]
+These formulas enclose the endpoint cells including each one-sided
+limit.
+
+On \(0<s\le4\) set \(h_b=1+bs\). Using \(g=1\),
+\(p=\alpha s^2/h_b^2\) and \(D-\ell=3\alpha\) gives the regular expression
+\begin{equation}\label{eq:axleft}
+\begin{aligned}
+ s\mathcal A={}&2D\exr(2s)h_b^2/\alpha+
+             (2b+b^2s)(3+h_b^{-2})-4c\\
+          &-s\{Az(1+p/4)-\nu^2+c^2\}.
+\end{aligned}
+\end{equation}
+Indeed the terms involving \(1/s\) combine using
+\(3h_b^2-2-h_b^{-2}=(h_b^2-1)(3+h_b^{-2})\).
+The program checks strict positivity of \eqref{eq:axleft} on every
+finite exterior cell.
+
+\subsection{The two tails}
+
+For \(|s|\ge4\) each \(|s|^j e^{-\kappa s^2}\), \(0\le j\le3\),
+is bounded by its endpoint value since \(\kappa s^2>2\). This encloses
+\(y,\dot y\) by \eqref{eq:weights}. For \(J,\dot J\) on the left
+the same argument uses \(j=0,1\) and \(2a_0s^2>1\).
+On \(s\le-4\) use \(0\le z\le e^{-8}\) in the interior expressions.
+On \(s\ge4\), put \(w=1/s\in[0,1/4]\). Then
+\[
+\begin{aligned}
+ p&=\alpha/(w+b)^2,\qquad
+ C=\frac{2(w+b)}{\sqrt{\alpha t}}-k_0(2w+c),\\
+ \frac{\mathcal A}{z}
+ &=\frac Dp-A(1+p/4)
+ +\frac1z\left[\nu^2-\frac{\ell}{p}-2w^2-\frac{w^4}{(w+b)^2}
+                                  -4cw-c^2\right].
+\end{aligned}
+\]
+The last expression is checked positive with \(0\le z^{-1}\le e^{-8}\).
+For \(R_0\) the coefficient of \(z\) on the right is
+\[
+       \frac{D-A(y-c_0)^2/(4(1+c_0))}{t}-A .
+\]
+After verifying its positivity, replacing \(z\) in this term by \(e^8\)
+gives lower bounds for all the transverse potentials.
+
+With these enclosures the program checks \(R_1,R_2>0\) and
+\(B_p-C^2/Q>0\) on both tails. The latter is precisely
+\(F_0-e_0^2/q>0\) for \(\mathcal R_p\).
+It also checks \(R_0>0\) except on the left in dimension two.
+Thus \(h=0\) works in all these cases. For the exception take \(h=50z\),
+so \eqref{eq:ric} follows from \(R_0/z+100-2500z>0\).
+Here \(\nu=0\), and discarding the nonnegative term \(Dg^2/t\)
+reduces the check to
+\[
+ 100-2500z-A-\frac{\ell(H/F)^2+G^2}{t}
+       -\frac{A(y-c_0)^2}{4(1+c_0)t}
+       -\left(\frac{\dot t}{2rt}\right)^2>0 .
+\]
+Since \(m_-=q_-=0\), the bound for \(|\dot y|/r\) uses the maximum
+of \(|s|e^{-\kappa s^2-s}\) at \(-4\). Add
+\(2e^{-4}|(H/F)G|\) to bound \(|\dot t|/r\). At the first mesh
+point we may jump upward to the upper endpoint of the enclosure of
+\(50e^{-8}\).
+
+
+\subsection{Finite checks and strictness}
+
+The routine \texttt{check} runs the two tail tests and propagates
+\eqref{eq:ric} across the mesh for each \(d=2,\ldots,14\). The
+positivity tests and all cell inequalities pass. Both inward values
+at the prescribed radial zero are finite, and all three uncut terminal
+sums are negative in each dimension. Table~\ref{tab:joins} gives
+rounded values for the last five dimensions. The closest of these
+sums to zero occurs for the unpaired degree-one estimate in dimension
+fourteen.
+
+\begin{table}[htb]
+\centering
+\caption{Inward sums at zero for the three unconstrained tests.
+The signs are checked before rounding.}\label{tab:joins}
+\begin{tabular*}{.76\linewidth}{@{\extracolsep{\fill}}crrr@{}}
+\toprule
+ \(d\)&\(\mathcal R_1\)&\(\mathcal R_p\)&\(\mathcal R_2\)\\
+\midrule
+ 10&\(-0.772505\)&\(-0.499174\)&\(-4.091188\)\\
+ 11&\(-1.276758\)&\(-0.184049\)&\(-4.708824\)\\
+ 12&\(-0.673282\)&\(-0.203532\)&\(-4.455312\)\\
+ 13&\(-0.225810\)&\(-0.290369\)&\(-4.274465\)\\
+ 14&\(-0.021059\)&\(-0.064835\)&\(-3.950709\)\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+For equality, the retained square in Section~\ref{sec:barrier} forces
+\(\dot V+(h+e_0)V/q=0\) on each cell in the original orientation.
+The coefficient is locally bounded, including up to either side of
+each interface. A profile is continuous across the edges. In the
+uncut tests it therefore vanishes everywhere by propagation from the
+right of its compact support. In the radial test propagate separately
+from the prescribed zero in both directions. This proves
+Proposition~\ref{prop:scalar} and describes the local consequences of
+equality needed below.
+
+The computation verifies the finite inequalities supporting these
+scalar estimates. The reduction in Sections~\ref{sec:center}--\ref{sec:mix},
+the passage to arbitrary open sets and the rigidity argument are
+analytic. A separate part of the program checks only the finite
+range of the obstruction in Section~\ref{sec:obstruction}.
+
+\section{The form domain and the equality case}\label{sec:rigid}
+
+\subsection{Closure of the comparison}
+
+Equations \eqref{eq:diag}--\eqref{eq:completion} and
+Proposition~\ref{prop:scalar} prove \(\Lform\ge0\) for the finite
+expansions used above. To reach an arbitrary compactly supported
+\(H^1\) field satisfying \eqref{eq:cut}, first smooth it in a fixed
+large ball and then remove a neighborhood of the origin. For a fixed
+bounded smooth field a cutoff on radii \(\epsilon,2\epsilon\) costs
+\(O(\epsilon^{d-2})\) in squared gradient norm for \(d>2\). In \(d=2\)
+use a cutoff linear in \(\log r\) from \(\epsilon^2\) to \(\epsilon\),
+at cost \(O(1/|\log\epsilon|)\). Smoothing the cutoffs and taking a
+diagonal sequence gives convergence in \(H^1\).
+
+Correct the transverse mean by subtracting its error, as a vector,
+times a fixed smooth radial function supported near the trace sphere
+and equal to one there. The correction tends to zero in \(H^1\) by
+continuity of the trace. On an annulus, harmonic truncation preserves
+the mean and converges in \(H^1\) by Parseval for the field and its
+radial derivative and the spherical energy identity. Since the
+unnormalized expression \eqref{eq:ambient} is continuous in \(H^1\),
+the inequality follows.
+
+If \(\Lform(U)=0\), fix one harmonic block and a compact log interval
+away from the interfaces. The integral of each retained nonnegative
+square there is bounded above for the approximants by their full
+\(\Lform\), which tends to zero. Local strong \(H^1\) convergence in
+this block passes these squares to the limit. The same holds for
+\(\mathcal A X^2\) on the exterior. Each transverse variable thus
+satisfies the first-order equation just proved on each cell. The
+original field is supported in a large ball, so each profile is zero
+for all sufficiently large \(s\). The same propagation, using the trace
+at \(s_*\) in the radial case, eliminates all transverse components.
+In every pair the second square in \eqref{eq:completion} now gives
+\(\sqrt L\,X=0\). The remaining radial axial variable vanishes on
+\(s>0\) by \eqref{eq:ext}. On \(s<0\),
+\(\dot X+f_*X=0\) means \(X/X_0\) is constant. Undoing the
+normalization gives just a constant vector times the zero-extended
+ball ground state.
+
+\subsection{The spectral conclusion}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Under \eqref{eq:gap}, use the field of Lemma~\ref{lem:center} and
+the axis in \eqref{eq:cut}. From \eqref{eq:res} and
+\eqref{eq:ambient} we have
+\[
+                  0\le q_B(W)\le-\Lform(U)\le0 .
+\]
+As \(W\ne0\), this rules out \(\lambda_{m+1}>B\) and proves the bound.
+In the equality case a nonzero scalar coordinate of \(U\), up to
+multiplication by a constant, is the positive ball state \(\phi\)
+extended by zero. It belongs to \(E\) and has Rayleigh quotient \(A\).
+Since \(A\) is the largest eigenvalue on \(E\), the state is an
+\(A\)-eigenfunction on \(\Omega\).
+
+Suppose first that \(\Omega\) is connected. Its positive first
+eigenfunction has positive inner product with this state. Orthogonality
+forces \(A=\lambda_1\), and simplicity implies \(m=1\). By interior
+positivity \(\Omega\) has no open subset outside the closed ball, so
+openness gives \(\Omega\) contained in the open ball. Conversely, every
+compactly supported smooth test in the ball is \(\phi\) times a smooth
+compactly supported multiplier, obtained by division on its support.
+It therefore belongs to the zero-extended space of \(\Omega\). Taking
+closures proves the required equality of form spaces.
+
+For general \(\Omega\) the form is the orthogonal sum over components.
+Compactly supported tests meet finitely many components by compactness
+of their support, and the assertion follows by closure. For a component
+\(\Omega_i\) contributing \(j_i>0\) eigenvalues at most \(A\), the
+gap and the already proved bound give
+\[
+ B\le\lambda_{j_i+1}(\Omega_i)
+   \le C_d\lambda_{j_i}(\Omega_i)\le B .
+\]
+The connected case gives \(j_i=1\) and first eigenvalue \(A\).
+Their contributions sum to \(m\), and all other components start at
+or above \(B\). Conversely, the stated form spaces and first levels
+give exactly \(m\) copies of \(A\) followed by \(B\).
+
+For sharpness place \(m\) closed unit balls at positive distances
+from one another. Their interiors give equality. Join the closed
+balls by finitely many line segments to form a connected compact set
+\(K_b\). There are smooth connected open neighborhoods
+\(\Omega_\epsilon\) of \(K_b\) in its \(\epsilon\)-neighborhood.
+For example, approximate the distance function uniformly within
+\(\epsilon/4\) by convolution and take the component containing
+\(K_b\) of a regular sublevel with level in
+\((\epsilon/3,2\epsilon/3)\).
+
+Let \(O\) be the union of the open balls. Domain monotonicity gives
+\(\lambda_j(\Omega_\epsilon)\le\lambda_j(O)\). Along a sequence
+realizing the lower limit at a fixed \(j\), the first \(j\) orthonormal
+eigenfunctions, extended to a common box, have a subsequence converging
+weakly in \(H^1\) and strongly in \(L^2\). Their limits are orthonormal
+and vanish almost everywhere off the closed balls, since the connecting
+segments have zero volume. By the trace characterization on the
+separated smooth balls the limits belong to \(\Hil(O)\). For each
+linear combination, weak lower semicontinuity bounds its energy by
+the lower limit of the \(j\)-th eigenvalues times its squared norm.
+Min--max gives the reverse bound. Thus the levels converge at every
+fixed index, and the smooth connected ratios tend to \(C_d\).
+\end{proof}
+
+\begin{corollary}\label{cor:pot}
+For \(2\le d\le14\) and \(0\le V_{\rm pot}\in L^\infty(\Omega)\),
+\eqref{eq:main} holds at every index for the Dirichlet realization of
+\(-\Delta+V_{\rm pot}\).
+\end{corollary}
+
+\begin{proof}
+Under dilation by \(\tau\), replace the potential by
+\(\tau^{-2}V_{\rm pot}(\,\cdot\,/\tau)\). The low eigenvalues after
+normalization are again in \([0,A]\), so \eqref{eq:res} holds for the
+new form and operator. Compression uses only the subspace \(E\).
+Extending the potential by zero, its extra contribution to
+\eqref{eq:ambient} is precisely
+\[
+          \int_{\R^d} V_{\rm pot}\bigl(p|u|^2+t|v|^2\bigr)\dd x\ge0 .
+\]
+The same comparison rules out a larger gap. The equality classification
+in Theorem~\ref{thm:main} concerns the Laplacian.
+\end{proof}
+
+\section{Products in arbitrary total dimension}\label{sec:prod}
+
+Zixuan He \cite[Theorems~1--2]{HeProd} obtains the sharp product
+constant for planar and one-dimensional factors by adding reciprocal
+relative gaps. We give his argument with the larger range of factor
+dimensions supplied by Theorem~\ref{thm:main}. Set \(C_1=4\) and use
+the ball formula in \eqref{eq:main} to define \(C_d\) for every
+\(d\ge2\).
+
+\begin{corollary}\label{cor:prod}
+Let \(\Omega=\prod_{i=1}^h\Omega_i\), \(h\ge2\), with
+\(\Omega_i\subset\R^{d_i}\) nonempty, bounded and open,
+\(1\le d_i\le14\). Write \(n=\sum_i d_i\). For every \(m\ge1\),
+\begin{equation}\label{eq:product}
+ \frac{\lambda_{m+1}(\Omega)}{\lambda_m(\Omega)}
+ \le 1+\left(\sum_{i=1}^h\frac1{C_{d_i}-1}\right)^{-1}< C_n .
+\end{equation}
+For fixed factor dimensions the first bound is attained at each
+prescribed index. If some \(d_i\ge2\), it is also the supremum over
+connected products.
+\end{corollary}
+
+\begin{proof}
+In an interval each consecutive ratio is \((k+1)^2/k^2\le4\).
+For a line factor with several components, an interval realizing a
+given level supplies a strictly higher candidate by raising its index.
+Thus the next distinct level of the factor satisfies the same bound.
+In higher factor dimensions apply Theorem~\ref{thm:main} at the last
+occurrence of each level.
+
+The product spectrum is the multiset of sums of the factor levels.
+Indeed products of factor eigenfunctions belong to \(\Hil(\Omega)\)
+by factorwise smooth approximation, using the factorization of the
+norms of tensor products and their partial derivatives. Testing the
+weak equations in slices and using Fubini gives the sum eigenvalue.
+Completeness follows from completeness of the factor bases.
+
+Take a representation \(\lambda_m=\sum_i a_i\) and suppose the gap
+\(G=\lambda_{m+1}-\lambda_m\) is positive. Raising just the \(i\)-th
+factor to its next distinct level gives a candidate above the same
+sum. Hence \(G\le(C_{d_i}-1)a_i\) for every \(i\). Adding the lower
+bounds on \(a_i\) proves the first inequality. It is immediate for
+a zero gap.
+
+Dilate balls or intervals so that their first gaps all equal \(G_0>0\).
+Their ground levels are \(G_0/(C_{d_i}-1)\). Replace one factor by
+\(m\) separated copies. The product ground level has multiplicity \(m\)
+and next gap \(G_0\), giving equality. If some \(d_i\ge2\), repeat
+that factor and use the connected approximation in
+Section~\ref{sec:rigid}. The first \(m+1\) product levels converge,
+since they are obtained by ordering sums of just the first \(m+1\)
+entries of each factor, with ties retained.
+
+Finally take the single-copy product with the same matched gaps.
+It is a connected Lipschitz domain whose boundary contains a
+nontrivial line segment. Equality of its zero-extended form space
+with a ball's would imply equality of the closures by compactly
+supported tests, which is impossible by strict convexity of the ball.
+The classical first-ratio theorem and its equality case \cite{AB1}
+therefore give the strict inequality in \eqref{eq:product}, even when
+\(n>14\).
+\end{proof}
+
+\section{An obstruction from dimension seventeen onward}\label{sec:obstruction}
+
+The weights in Table~\ref{tab:weights} give \(t(0)=M/S\), with
+\(M=3.015\) in dimension fourteen. We show why three is a limiting
+value for this choice of comparison. Large angular degrees force
+\(St(0)\ge3\), whereas a degree-one field forces \(St(0)<3\) in
+dimensions at least seventeen.
+
+\subsection{Class of comparisons}
+
+Retain the ball multiplier \(g\) continued by one, the Clifford
+matrices, and a fixed real unit direction \(e\). Allow any bounded
+locally Lipschitz real functions \(\eta,y\) of \(s\), including across
+zero, and put \(p=1-g^2+\eta\), \(t=1-g^2+y\). No signs are assumed.
+For each angular block of degree \(j\) set \(L=j(j+2\nu)\) and
+\(Z=r^\nu U\). For its coefficients \(w\) in an orthonormal basis
+adapted to \(e\), define
+\begin{equation}\label{eq:relax}
+ \Dform_P(w)=\int_\R\left\{
+ P\dot w^2+\dot P w\dot w+
+ \bigl[P(L-T)+S_r g^2-\dot g^2\bigr]w^2\right\}\dd s ,
+\end{equation}
+using \(P=p\) on the axis and \(P=t\) transversely.
+Let \(\Dform\) be the sum of these diagonals together with
+\(2\int_\R g^2\ip{KZ}{Z}\dd s\) on each block, with the spherical
+inner product. This drops both nonpositive residual costs in
+\eqref{eq:diag}.
+
+\begin{proposition}\label{prop:obstruction}
+For every \(d\ge17\) no such weights make \(\Dform\ge0\) on all
+finite harmonic expansions with compactly supported \(H^1\) log
+profiles and zero transverse spherical mean at one prescribed radius.
+This holds even if the transverse mean must vanish at every radius.
+\end{proposition}
+
+The proposition concerns the relaxation to general annular fields.
+It places no restriction on a proof exploiting further properties of
+the actual low modes. It gives no spectral counterexample, and the two
+dimensions fifteen and sixteen are left undecided by this test.
+
+\subsection{Vanishing of the axial trace}
+
+Suppose the nonnegativity holds. For an axial radial profile the form is
+\begin{equation}\label{eq:axob}
+ E_{\nu,A}(u)-E_{\nu+1,B}(gu)+E_{\nu,A}(u,\eta u),
+ \qquad E_{a,b}(w)=\int\bigl[\dot w^2+(a^2-bz)w^2\bigr]\dd s ,
+\end{equation}
+where two arguments mean real polarization. Consider
+\(u=J_\nu(\sqrt A\,e^s)\) for \(s<0\), extended by zero. The first
+two energies vanish by the ball equations and zero traces. For full
+justification multiply \(u\) by a cutoff \(\chi_R\) equal to zero for
+\(s<-R-1\) and one for \(s>-R\), with uniformly bounded first two
+derivatives. In the last term move the derivatives onto \(\chi_Ru\).
+The boundary term at zero vanishes, and only
+\(-\ddot\chi_R u-2\dot\chi_R\dot u\) remains from the differential
+operator. Its pairing with \(\eta\chi_Ru\) is \(O(e^{-2\nu R})\) by
+boundedness of \(\eta\). Thus the truncated energy tends to zero,
+without a bound on \(\dot\eta\) at \(-\infty\).
+
+By Cauchy--Schwarz for the assumed nonnegative form, the polarization
+against any fixed compact axial test \(h\) tends to zero. For a test
+strictly inside, the first two polarizations vanish, as does
+\(E_{\nu,A}(u,\eta h)\). Hence \(E_{\nu,A}(\eta u,h)=0\), which gives
+\((u^2\dot\eta)^{\displaystyle\cdot}=0\) in distributions on \(s<0\).
+Since \(u\) has a simple zero at zero, boundedness forces \(\eta\) to
+be constant inside. For \(h\) crossing zero the first two boundary
+terms cancel, since \(g(1)=1\) and \(u(0)=0\). The last polarization
+now contributes \(\eta(0)\dot u(0-)h(0)\). Consequently
+\begin{equation}\label{eq:pzero}
+                         \eta(0)=p(0)=0 .
+\end{equation}
+
+\subsection{Large degrees force a lower bound}
+
+Use the signed pair of Section~\ref{sec:ang}, with unnormalized mixed
+term \(-4\sqrt L\,g^2\xi\zeta\). Let \(k=\sqrt L\to\infty\) through
+spherical degrees and use
+\[
+ \xi=e^{-k|s|},\qquad \zeta=\frac a k(1+k|s|)e^{-k|s|}
+\]
+times a fixed smooth compact cutoff equal to one near zero. The
+transverse mean vanishes identically. Multiply the form by \(k\).
+Before this multiplication, integration by parts in the axial
+derivative and angular terms gives
+\[
+ \ip{-\ddot\xi+k^2\xi}{p\xi}=2k p(0)
+\]
+up to exponentially small cutoff errors. This uses the distributional
+derivative of the cusp. By \eqref{eq:pzero} the contribution disappears.
+The remaining axial terms after multiplication converge to \(S\),
+since \(\dot g(0)=0\), \(S_r(0)=S\) and
+\(\int_\R e^{-2|x|}\dd x=1\).
+
+With \(x=ks\), \(u_1=e^{-|x|}\), \(v_1=(1+|x|)e^{-|x|}\), the
+transverse derivative and angular terms tend to
+\(a^2 t(0)\int_\R(v_1'^2+v_1^2)\dd x=3a^2 t(0)\). The mixed term
+tends to \(-4a\int_\R u_1v_1\dd x=-6a\). The term with \(\dot t\)
+is \(O(k^{-1})\) by local Lipschitz continuity, and the remaining
+transverse terms vanish as \(O(k^{-2})\). These limits follow by
+exponential domination after rescaling. Nonnegativity for all real
+\(a\) gives
+\begin{equation}\label{eq:necessary}
+         S-6a+3a^2t(0)\ge0,\qquad t(0)\ge3/S .
+\end{equation}
+
+\subsection{Degree one forces an upper bound}
+
+A purely transverse degree-one vector with \(K=-1\) exists. In a real
+spin space of dimension \(n\ge2\), choose \(v_i\perp e\), not all zero,
+with \(\sum_i\Gamma_i v_i=0\). This is possible since \(d(n-1)>n\).
+On the homogeneous polynomial \(\sum_i x_i v_i\) we have
+\(\Eul+K=\Gamma(x)^*\Gamma(\partial)\), which annihilates the
+polynomial. Normalize its restriction to the sphere in \(L^2\).
+
+For \(s\le0\) take the log profile
+\[
+ w(s)=\frac{J_{\nu+1}(\sqrt A\,r)}{J_{\nu+1}(\sqrt A)} .
+\]
+The denominator is positive by the first-zero ordering. The Bessel
+recurrence gives \(w(0)=1\) and \(\dot w(0-)=-(\nu+1)\).
+For \(s\ge0\) put \(x=r-1\), \(w=r^{-1/2}v(x)\), and solve
+\begin{equation}\label{eq:vode}
+ v''+\left(A-\frac{N}{(1+x)^2}\right)v=0,\qquad
+ N=(\nu+1)^2-\tfrac14,\qquad v(0)=1,\quad v'(0)=P_* .
+\end{equation}
+Stop at the first positive zero \(x_0\) and extend by zero. To see that
+\(A>N\), use the positive Dirichlet test
+\(F(r)=(1-r^2)e^{-d r^2/4}\) on the unit ball. Direct differentiation
+gives
+\[
+ -\Delta F/F=2d+d^2/2-d^2r^2/4>2d+d^2/4 .
+\]
+Integrating against the positive ground state yields
+\begin{equation}\label{eq:Alower}
+                   A>(\nu+1)(\nu+5),\qquad \sqrt{A-N}>2\sqrt\nu .
+\end{equation}
+In particular comparison with a positive constant frequency gives a
+finite zero in \eqref{eq:vode}.
+
+The profile solves \(-\ddot w+(\ell-T)w=0\) on each open piece
+before its final zero. The derivative jump at zero is
+\(\sigma=\nu+1/2+P_*\). Integrating the terms containing \(t,\dot t\)
+in \eqref{eq:relax} against this equation gives \(-\sigma t(0)\).
+The other endpoint is a zero and an inner cutoff is justified as in
+\eqref{eq:axob}. Thus
+\[
+ 0\le I_-+I_+-\sigma t(0),\qquad
+ I_\pm=\int_{\{\pm s>0\}}\bigl[(S_r-2)g^2-\dot g^2\bigr]w^2\dd s .
+\]
+
+Restrict the energies in \eqref{eq:axob} to \(s<0\). Since
+\((1-g^2)w\) vanishes at zero, \(E_{\nu+1,A}(w,(1-g^2)w)=0\).
+Expanding this equation gives
+\[
+ I_-=E_{\nu+1,A}(w)-E_{\nu+2,B}(gw)
+        \le-(\nu+1)+(\nu+2)=1 .
+\]
+Indeed the first energy equals the boundary derivative. In the second,
+the minimizer with trace one is
+\(J_{\nu+2}(\sqrt B\,r)/J_{\nu+2}(\sqrt B)\). Its derivative at zero
+in log coordinates is \(-(\nu+2)\) by the recurrence. The difference
+from \(gw\) has zero trace and nonnegative energy because
+\(B<j_{\nu+2,1}^2\), and the cross term vanishes by the equation.
+On the exterior the change of variable yields
+\[
+       I_+=\int_0^{x_0}\left(D-\frac{d+1}{(1+x)^2}\right)v(x)^2\dd x .
+\]
+Combining with \eqref{eq:necessary}, for \(\sigma>0\) we must have
+\begin{equation}\label{eq:conflict}
+                         1+I_+-3\sigma/S\ge0 .
+\end{equation}
+
+\subsection{Failure of the necessary inequality}
+
+For \(d\ge18\) use \(P_*=0\) and \(k=\sqrt{A-N}\).
+The derivative of \(v'\cos(kx)+kv\sin(kx)\) is nonpositive while
+both \(v\) and \(\cos(kx)\) are positive. Thus \(v/\cos(kx)\)
+is nonincreasing there, so \(x_0\le\pi/(2k)\) and
+\(0\le v(x)\le\cos(kx)\) up to the first zero.
+Using \(1-(1+x)^{-2}\le2x\), for \(S>2\) we get
+\begin{equation}\label{eq:cos}
+ I_+\le\int_0^{\pi/(2k)}
+       (S-2+2(d+1)x)\cos^2(kx)\dd x
+       =\frac{(S-2)\pi}{4k}+\frac{(d+1)(\pi^2-4)}{8k^2}.
+\end{equation}
+For all \(S>0\) we may instead use \(S\) in place of \(S-2\) in this
+upper bound.
+
+\paragraph{Dimensions 18 through 129.}
+The routine \texttt{obstruction} verifies \(S>2\) and strict negativity
+of the left side of \eqref{eq:conflict} with \eqref{eq:cos} substituted.
+For this calculation and the next one, \texttt{bessel\_zero} evaluates
+\(J_\mu\) directly using Arb. To justify the brackets, for
+\(\mu\ge7.5\) the function \(f(x)=\sqrt x\,J_\mu(x)\) starts positive
+and increasing and satisfies
+\[
+                f''+\left(1-\frac{\mu^2-1/4}{x^2}\right)f=0 .
+\]
+It remains positive up to \(\sqrt{\mu^2-1/4}>\mu-1\) by convexity.
+Between consecutive zeros, integrating the equation against \(f\)
+and applying the interval Poincar\'e inequality gives spacing at least
+\(\pi\). Unit steps from \(\mu-1\) with strict sign checks therefore
+bracket the first zero. Sixty bisections refine each bracket before
+squaring.
+
+
+\paragraph{Dimension 17.}
+Take \(P_*=2\), so \(\sigma=10\), \(N=72\).
+The program verifies \(D>18\) and \(A+4N<24^2\).
+Write \(v=\sum_{n\ge0}c_n x^n\), with \(c_0=1\), \(c_1=2\) and
+negative subscripts interpreted as zero. Multiplying \eqref{eq:vode}
+by \((1+x)^2\) gives
+\[
+\begin{aligned}
+ (n+1)(n+2)c_{n+2}
+ &=(N-A-n(n-1))c_n-2n(n+1)c_{n+1}\\
+ &\quad-2A c_{n-1}-A c_{n-2}.
+\end{aligned}
+\]
+On the complex disk \(|x|\le1/2\), the system for \((v,v'/24)\)
+has matrix infinity norm at most 24 since \(|1+x|^{-2}\le4\).
+Gronwall's inequality along radial segments bounds the vector by
+\(e^{12}\). Cauchy's estimate gives, for \(h=11/50\),
+\[
+ \sup_{0\le x\le h}\left|v(x)-\sum_{n=0}^{80}c_n x^n\right|
+             \le e^{12}\frac{(2h)^{81}}{1-2h}.
+\]
+The routine \texttt{exterior17} encloses \(v(h)\) strictly below zero.
+As \(D>18\), integrating the continued solution up to \(h\) can only
+increase \(I_+\). The same remainder bound on each of 4096 equal
+cells encloses this extended integral by interval summation. Again
+\eqref{eq:conflict} fails. Across \(17\le d\le129\) the largest
+computed upper estimate for its left side is less than \(-0.0061\).
+
+\paragraph{Dimensions at least 130.}
+Here \(\nu\ge64\). In the radial problem conjugated to Lebesgue
+measure on \((0,1)\), the potential is \((\nu^2-1/4)/r^2\).
+Take \(f=r^\tau(1-r)\) with \(\tau=3\nu^{2/3}/2\ge24\).
+Integration gives
+\[
+ \frac{\int_0^1|f'|^2\dd r}{\int_0^1 f^2\dd r}
+   =\frac{\tau(\tau+1)(2\tau+3)}{2\tau-1}\le1.14\tau^2,\qquad
+ \frac{\int_0^1 r^{-2}f^2\dd r}{\int_0^1 f^2\dd r}
+   =\frac{(2\tau+2)(2\tau+3)}{2\tau(2\tau-1)}
+   \le 1+\frac{3.2}{\tau}.
+\]
+For the first inequality divide by \(\tau^2\) and evaluate the
+decreasing factors at 24. For the second, \(\tau\) times the excess
+over one is \((12\tau+6)/(4\tau-2)\). Since
+\(1.14(3/2)^2+3.2/(3/2)<5\), the Rayleigh quotient gives
+\(A\le\nu^2-1/4+5\nu^{4/3}\). The degree-one potential exceeds the
+radial one by \(\ell/r^2\). Testing it with the normalized radial
+ground state and dropping the nonnegative radial kinetic energy gives
+\(D\le\ell A/(\nu^2-1/4)\). Thus
+\[
+     0<S\le\frac{5(2\nu+1)\nu^{4/3}}{\nu^2-1/4}
+        \le11\nu^{1/3}.
+\]
+Using \eqref{eq:Alower} and the weaker form of \eqref{eq:cos},
+\[
+ 1+I_+\le1+\frac{11\pi}{8\nu^{1/6}}+
+  \frac{(2\nu+3)(\pi^2-4)}{32\nu}<4,\qquad
+ \frac{3\sigma}{S}\ge\frac{3\nu^{2/3}}{11}>4 .
+\]
+The first bound decreases and the second increases from \(\nu=64\).
+This contradicts \eqref{eq:conflict} and proves
+Proposition~\ref{prop:obstruction}. The large-degree tests and the
+degree-one test need not come from a common spectral projection.
+
+\section*{Author contributions and use of AI}
+\begingroup\hyphenpenalty=10000
+Peiwei Wu and Qian Peng conceived the research program, shaped the mathematical framework and proof strategy, reviewed the manuscript, and take full responsibility for its content. AI assistants (Antigravity and Codex) contributed to proof exploration, verification scripting, and manuscript preparation and editing.
+
+\par\endgroup
+\begin{thebibliography}{99}
+\small
+\raggedright
+\setlength{\itemsep}{6pt plus 1pt}
+\bibitem{AB1}
+M.~S. Ashbaugh and R.~D. Benguria,
+A sharp bound for the ratio of the first two eigenvalues of Dirichlet
+Laplacians and extensions,
+\emph{Ann. of Math.} (2) \textbf{135} (1992), no.~3, 601--628.
+\doi{10.2307/2946578}.
+
+\bibitem{AB2}
+M.~S. Ashbaugh and R.~D. Benguria,
+Isoperimetric bounds for higher eigenvalue ratios for the \(n\)-dimensional
+fixed membrane problem,
+\emph{Proc. Roy. Soc. Edinburgh Sect.~A} \textbf{123} (1993), no.~6,
+977--985. \doi{10.1017/S0308210500029656}.
+
+\bibitem{Bad}
+E.~Badalov,
+\href{https://eliasbadalov.github.io/consecutive-dirichlet-eigenvalue-ratios-dimension-three.pdf}{Sharp consecutive Dirichlet eigenvalue ratios in three dimensions},
+preprint (2026).
+
+\bibitem{Erik}
+L.~Eriksson,
+Sharp consecutive Dirichlet eigenvalue ratios in dimensions four through six,
+\href{https://airr.science/papers/ARR-2026-684QW97AW58S4ASC/}{AIRR, ARR-2026-684QW97AW58S4ASC} (2026).
+
+\bibitem{PC}
+fykuang02,
+\href{https://github.com/fykuang02/PC-3120}{Sharp consecutive Dirichlet eigenvalue ratios in dimensions four and five},
+PC-3120, manuscript and certificates (2026).
+
+\bibitem{He9}
+Z.~He,
+\href{https://github.com/eli3360593302-hue/published-preprints/blob/main/papers/hist-dirichlet/v1.0/Consecutive\%20Dirichlet\%20eigenvalue\%20ratios\%20in\%20dimensions\%203\%20through\%209.pdf}{Consecutive Dirichlet eigenvalue ratios in dimensions 3 through 9},
+preprint (2026). \doi{10.5281/zenodo.25226606}.
+
+\bibitem{HeProd}
+Z.~He,
+\href{https://github.com/eli3360593302-hue/published-preprints/blob/main/papers/n1208p1-c211-q35094-product-dirichlet-ratios/v1.0/Sharp\%20consecutive\%20Dirichlet\%20ratios\%20on\%20Cartesian\%20products.pdf}{Sharp consecutive Dirichlet ratios on Cartesian products},
+preprint (2026). \doi{10.5281/zenodo.25034620}.
+
+\bibitem{HSZZ}
+L.-H. Huang, Z.~Song, Y.~Zhou and W.~Zou,
+On the planar Payne--P\'olya--Weinberger conjecture for ratios of consecutive
+Dirichlet eigenvalues, preprint (2026). \arxiv{2611.40467}.
+
+\bibitem{Le}
+L.~V.~H. Le,
+\href{https://github.com/linh-math-proofs/ppw-consecutive-eigenvalue-ratio-dimension-three}{The Payne--P\'olya--Weinberger conjecture for consecutive Dirichlet eigenvalue ratios in dimension three},
+preprint (2026).
+
+\bibitem{PPW}
+L.~E. Payne, G.~P\'olya and H.~F. Weinberger,
+On the ratio of consecutive eigenvalues,
+\emph{Journal of Mathematics and Physics} \textbf{35} (1956), nos.~1--4, 289--298.
+\doi{10.1002/sapm1956351289}.
+
+\bibitem{Shi}
+J.~Shi, A sharp bound for the fourth consecutive Dirichlet eigenvalue ratio,
+preprint (2026). \arxiv{2612.08066}.
+
+\bibitem{SZ}
+Z.~Song and R.~Zhang, A sharp isoperimetric bound for the ratio of the
+fifth and fourth eigenvalues of Dirichlet Laplacian,
+preprint (2026). \arxiv{2610.31088}.
+
+\bibitem{Ye}
+Z.-N. Ye, The sharp consecutive Dirichlet eigenvalue ratio in nine
+dimensions, preprint description (2026). \doi{10.5281/zenodo.25340958}.
+\end{thebibliography}
+\end{document}
